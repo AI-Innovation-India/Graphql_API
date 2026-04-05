@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment files — contain API keys, NEVER commit these
+.env.qa
+.env.dev
+.env.stage
+.env.prod
+
+# Generated files (auto-created on each run)
+typemap.json
+schema.json
+schema-raw.json
+reports/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,106 @@
+{
+  "_comment": "TEMPLATE — Copy this file and fill in the blanks to add a new API. No code required.",
+
+  "operation": "operationNameHere",
+  "query": "src/queries/<service>/<operationName>.graphql",
+
+  "defaultVariables": {
+    "tenantId": "{{TENANT_ID}}",
+    "page": 1,
+    "size": 10
+  },
+
+  "cases": [
+    {
+      "name": "Happy Path — valid inputs",
+      "client": "authenticated",
+      "variables": {},
+      "expect": {
+        "status": 200,
+        "noErrors": true,
+        "dataExists": true,
+        "operationName": "operationNameHere",
+        "schemaType": "ReturnTypeNameFromSchema",
+        "fieldRules": {
+          "page":          { "isInt": true, "isNonNull": true, "equals": 1 },
+          "size":          { "isInt": true, "isNonNull": true },
+          "totalElements": { "isInt": true, "isNonNull": true, "gte": 0 },
+          "totalPages":    { "isInt": true, "isNonNull": true, "gte": 0 },
+          "last":          { "isBool": true, "isNonNull": true },
+          "items":         { "isArray": true, "isNonNull": true }
+        }
+      }
+    },
+    {
+      "name": "Negative — No API Key",
+      "client": "unauthenticated",
+      "variables": {},
+      "expect": {
+        "hasErrors": true,
+        "dataNull": true,
+        "operationName": "operationNameHere"
+      }
+    },
+    {
+      "name": "Negative — Invalid API Key",
+      "client": "invalidAuth",
+      "variables": {},
+      "expect": {
+        "hasErrors": true,
+        "dataNull": true,
+        "operationName": "operationNameHere"
+      }
+    },
+    {
+      "name": "Edge — Empty filter arrays",
+      "client": "authenticated",
+      "variables": {
+        "assetTypeIds": [],
+        "deviceTypeIds": [],
+        "activationStatusIds": []
+      },
+      "expect": {
+        "noErrors": true,
+        "operationName": "operationNameHere",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 }
+        }
+      }
+    },
+    {
+      "name": "Edge — Non-existent tenant (unknown GUID)",
+      "client": "authenticated",
+      "variables": {
+        "tenantId": "{{INVALID_TENANT_ID}}"
+      },
+      "expect": {
+        "noErrors": true,
+        "operationName": "operationNameHere",
+        "fieldRules": {
+          "totalElements": { "equals": 0 }
+        }
+      }
+    },
+    {
+      "name": "Edge — Page size = 1 (boundary)",
+      "client": "authenticated",
+      "variables": { "page": 1, "size": 1 },
+      "expect": {
+        "noErrors": true,
+        "operationName": "operationNameHere",
+        "fieldRules": {
+          "size":  { "isInt": true, "lte": 1 }
+        }
+      }
+    },
+    {
+      "name": "Edge — Large page size (server should cap or error, never 500)",
+      "client": "authenticated",
+      "variables": { "page": 1, "size": 9999 },
+      "expect": {
+        "operationName": "operationNameHere",
+        "maxResponseTime": 10000
+      }
+    }
+  ]
+}

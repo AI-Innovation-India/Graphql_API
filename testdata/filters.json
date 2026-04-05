@@ -1,0 +1,44 @@
+{
+  "_comment": "Valid filter values for each field. Update these as you discover valid IDs from the API/schema.",
+
+  "assetTypeIds": {
+    "_comment": "Known valid assetTypeId values. Add more as discovered.",
+    "valid":   [6],
+    "all":     [1, 2, 3, 4, 5, 6],
+    "empty":   [],
+    "invalid": ["SIX", "abc", -1]
+  },
+
+  "deviceTypeIds": {
+    "_comment": "Known valid deviceTypeId values.",
+    "valid":   [1],
+    "all":     [1, 2, 3],
+    "empty":   [],
+    "invalid": ["ONE", true]
+  },
+
+  "activationStatusIds": {
+    "_comment": "Known valid activationStatus values (e.g. 1=Pending, 2=Active, 3=Inactive, 4=Retired — confirm exact mapping).",
+    "valid":   [3],
+    "all":     [1, 2, 3, 4],
+    "empty":   [],
+    "invalid": [99, "ACTIVE"]
+  },
+
+  "serviceLevelIds": {
+    "_comment": "Known valid serviceLevel values. Empty is allowed.",
+    "valid":   [],
+    "all":     [1, 2, 3],
+    "empty":   [],
+    "invalid": ["GOLD"]
+  },
+
+  "pagination": {
+    "sortDirections": ["asc", "desc"],
+    "validSizes":     [1, 5, 10, 25, 50],
+    "boundaryLow":    0,
+    "boundaryHigh":   9999,
+    "validPages":     [1, 2, 3],
+    "invalidSizes":   [-1, 0, "ten"]
+  }
+}

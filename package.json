@@ -1,0 +1,46 @@
+{
+  "name": "tracking-graphql-api-tests",
+  "version": "1.0.0",
+  "description": "Standalone GraphQL API test automation for TracKing_Next_APIs — independent of Postman",
+  "scripts": {
+    "start":           "node run.js",
+    "start:dev":       "ENV=dev node run.js",
+    "start:stage":     "ENV=stage node run.js",
+    "introspect":      "node scripts/introspect.js",
+    "introspect:dev":  "ENV=dev node scripts/introspect.js",
+    "introspect:stage":"ENV=stage node scripts/introspect.js",
+
+    "test":            "ENV=qa  jest --testPathPattern=driven",
+    "test:qa":         "ENV=qa  jest --testPathPattern=driven",
+    "test:dev":        "ENV=dev jest --testPathPattern=driven",
+    "test:stage":      "ENV=stage jest --testPathPattern=driven",
+    "test:fleet":      "ENV=qa  jest --testPathPattern=driven -- fleet",
+    "test:account":    "ENV=qa  jest --testPathPattern=driven -- account",
+    "test:report":     "ENV=qa  jest --testPathPattern=driven --reporters=default --reporters=jest-html-reporters",
+    "test:watch":      "ENV=qa  jest --testPathPattern=driven --watch"
+  },
+  "dependencies": {
+    "graphql-request": "^6.1.0",
+    "graphql": "^16.8.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-html-reporters": "^3.1.7"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"],
+    "testTimeout": 30000,
+    "reporters": [
+      "default",
+      ["jest-html-reporters", {
+        "publicPath": "./reports",
+        "filename": "test-report.html",
+        "openReport": false,
+        "pageTitle": "TracKing GraphQL API Test Report"
+      }]
+    ],
+    "verbose": true
+  }
+}

@@ -1,0 +1,430 @@
+{
+  "operation": "getAssetsForLaunchpad",
+  "query": "queries/fleet/getAssetsForLaunchpad.graphql",
+
+  "defaultVariables": {
+    "tenantId":            "{{TENANT_ID}}",
+    "assetTypeIds":        "{{FILTER_ASSET_TYPE_IDS_VALID}}",
+    "deviceTypeIds":       "{{FILTER_DEVICE_TYPE_IDS_VALID}}",
+    "activationStatusIds": "{{FILTER_ACTIVATION_STATUS_IDS_VALID}}",
+    "serviceLevelIds":     "{{FILTER_SERVICE_LEVEL_IDS_VALID}}",
+    "page":                1,
+    "size":                10,
+    "sortDirection":       "asc",
+    "sortBy":              "000000003498"
+  },
+
+  "cases": [
+
+    {
+      "_group": "=== HAPPY PATH ===",
+      "name": "_group_label",
+      "_skip": true
+    },
+
+    {
+      "name": "Happy Path — valid filters, full type check on all fields",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": {},
+      "expect": {
+        "status":        200,
+        "noErrors":      true,
+        "dataExists":    true,
+        "operationName": "getAssetsForLaunchpad",
+        "schemaType":    "AdminAssetPageResponse",
+        "fieldRules": {
+          "page":            { "isInt": true, "isNonNull": true, "equals": 1 },
+          "size":            { "isInt": true, "isNonNull": true, "lte": 10 },
+          "totalElements":   { "isInt": true, "isNonNull": true, "gte": 0 },
+          "totalPages":      { "isInt": true, "isNonNull": true, "gte": 0 },
+          "last":            { "isBool": true, "isNonNull": true },
+          "totalTenants":    { "isInt": true },
+          "activatedAssets": { "isInt": true },
+          "assets":          { "isArray": true, "isNonNull": true }
+        }
+      }
+    },
+
+    {
+      "name": "Happy Path — all filter arrays omitted (fetch all assets for tenant)",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": {
+        "assetTypeIds":        null,
+        "deviceTypeIds":       null,
+        "activationStatusIds": null,
+        "serviceLevelIds":     null
+      },
+      "expect": {
+        "status":        200,
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 },
+          "assets":        { "isArray": true }
+        }
+      }
+    },
+
+    {
+      "_group": "=== FILTER VALIDATIONS ===",
+      "name": "_group_label",
+      "_skip": true
+    },
+
+    {
+      "name": "Filter — assetTypeIds: all valid types combined",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": {
+        "assetTypeIds": "{{FILTER_ASSET_TYPE_IDS_ALL}}"
+      },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 },
+          "assets":        { "isArray": true }
+        }
+      }
+    },
+
+    {
+      "name": "Filter — assetTypeIds: empty array [] (no filter applied)",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "assetTypeIds": [] },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 }
+        }
+      }
+    },
+
+    {
+      "name": "Filter — deviceTypeIds: all valid types",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": {
+        "deviceTypeIds": "{{FILTER_DEVICE_TYPE_IDS_ALL}}"
+      },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 }
+        }
+      }
+    },
+
+    {
+      "name": "Filter — deviceTypeIds: empty array []",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "deviceTypeIds": [] },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 }
+        }
+      }
+    },
+
+    {
+      "name": "Filter — activationStatusIds: all valid statuses",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": {
+        "activationStatusIds": "{{FILTER_ACTIVATION_STATUS_IDS_ALL}}"
+      },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 }
+        }
+      }
+    },
+
+    {
+      "name": "Filter — activationStatusIds: empty array []",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "activationStatusIds": [] },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 }
+        }
+      }
+    },
+
+    {
+      "name": "Filter — serviceLevelIds: all valid levels",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": {
+        "serviceLevelIds": "{{FILTER_SERVICE_LEVEL_IDS_ALL}}"
+      },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 }
+        }
+      }
+    },
+
+    {
+      "name": "Filter — all arrays empty simultaneously (widest possible result set)",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": {
+        "assetTypeIds":        [],
+        "deviceTypeIds":       [],
+        "activationStatusIds": [],
+        "serviceLevelIds":     []
+      },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "gte": 0 },
+          "assets":        { "isArray": true }
+        }
+      }
+    },
+
+    {
+      "_group": "=== PAGINATION VALIDATIONS ===",
+      "name": "_group_label",
+      "_skip": true
+    },
+
+    {
+      "name": "Pagination — page=1, size=5",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "page": 1, "size": 5 },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "page":  { "isInt": true, "equals": 1 },
+          "size":  { "isInt": true, "lte": 5 },
+          "last":  { "isBool": true },
+          "assets": { "isArray": true }
+        }
+      }
+    },
+
+    {
+      "name": "Pagination — page=1, size=25",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "page": 1, "size": 25 },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "page": { "isInt": true, "equals": 1 },
+          "size": { "isInt": true, "lte": 25 }
+        }
+      }
+    },
+
+    {
+      "name": "Pagination — page=1, size=50",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "page": 1, "size": 50 },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "page": { "isInt": true, "equals": 1 },
+          "size": { "isInt": true, "lte": 50 }
+        }
+      }
+    },
+
+    {
+      "name": "Pagination — page=2, size=10 (second page)",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "page": 2, "size": 10 },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "page": { "isInt": true, "equals": 2 },
+          "size": { "isInt": true, "lte": 10 },
+          "last": { "isBool": true }
+        }
+      }
+    },
+
+    {
+      "name": "Pagination — size=1 (minimum boundary)",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "page": 1, "size": 1 },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "size":   { "isInt": true, "lte": 1 },
+          "assets": { "isArray": true }
+        }
+      }
+    },
+
+    {
+      "name": "Pagination — sortDirection=asc",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "sortDirection": "asc", "page": 1, "size": 10 },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "assets": { "isArray": true }
+        }
+      }
+    },
+
+    {
+      "name": "Pagination — sortDirection=desc",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "sortDirection": "desc", "page": 1, "size": 10 },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "assets": { "isArray": true }
+        }
+      }
+    },
+
+    {
+      "_group": "=== TENANT VALIDATIONS ===",
+      "name": "_group_label",
+      "_skip": true
+    },
+
+    {
+      "name": "Tenant — non-existent tenant ID (valid GUID, 0 results expected)",
+      "client": "authenticated",
+      "variables": { "tenantId": "{{INVALID_TENANT_ID}}" },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "totalElements": { "isInt": true, "equals": 0 },
+          "assets":        { "isArray": true }
+        }
+      }
+    },
+
+    {
+      "name": "Tenant — null tenantId (server should not crash)",
+      "client": "authenticated",
+      "variables": { "tenantId": null },
+      "expect": {
+        "operationName": "getAssetsForLaunchpad",
+        "maxResponseTime": 10000
+      }
+    },
+
+    {
+      "_group": "=== AUTH NEGATIVE ===",
+      "name": "_group_label",
+      "_skip": true
+    },
+
+    {
+      "name": "Auth — No API key (unauthenticated request)",
+      "client": "unauthenticated",
+      "variables": {},
+      "expect": {
+        "hasErrors":     true,
+        "dataNull":      true,
+        "operationName": "getAssetsForLaunchpad"
+      }
+    },
+
+    {
+      "name": "Auth — Invalid API key",
+      "client": "invalidAuth",
+      "variables": {},
+      "expect": {
+        "hasErrors":     true,
+        "dataNull":      true,
+        "operationName": "getAssetsForLaunchpad"
+      }
+    },
+
+    {
+      "_group": "=== TYPE VIOLATION NEGATIVE ===",
+      "name": "_group_label",
+      "_skip": true
+    },
+
+    {
+      "name": "Type — assetTypeIds as strings [\"SIX\"] — should fail (Int expected)",
+      "client": "authenticated",
+      "variables": { "assetTypeIds": ["SIX"] },
+      "expect": {
+        "hasErrors": true,
+        "operationName": "getAssetsForLaunchpad"
+      }
+    },
+
+    {
+      "name": "Type — activationStatusIds as strings [\"ACTIVE\"] — should fail",
+      "client": "authenticated",
+      "variables": { "activationStatusIds": ["ACTIVE"] },
+      "expect": {
+        "hasErrors": true,
+        "operationName": "getAssetsForLaunchpad"
+      }
+    },
+
+    {
+      "_group": "=== BOUNDARY / EDGE ===",
+      "name": "_group_label",
+      "_skip": true
+    },
+
+    {
+      "name": "Edge — size=9999 (upper boundary — cap or error, never 500)",
+      "client": "authenticated",
+      "variables": { "page": 1, "size": 9999 },
+      "expect": {
+        "operationName": "getAssetsForLaunchpad",
+        "maxResponseTime": 15000
+      }
+    },
+
+    {
+      "name": "Edge — page=999 (beyond last page — empty assets, no error)",
+      "client": "authenticated",
+      "forEachTenant": true,
+      "variables": { "page": 999, "size": 10 },
+      "expect": {
+        "noErrors":      true,
+        "operationName": "getAssetsForLaunchpad",
+        "fieldRules": {
+          "assets": { "isArray": true }
+        }
+      }
+    }
+
+  ]
+}

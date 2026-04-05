@@ -1,0 +1,32 @@
+{
+  "_comment": "Add tenant IDs per environment. Auto-discovered by run.js — manual entries here are fallback only.",
+
+  "qa": [
+    {
+      "id": "FILL_IN_QA_TENANT_ID",
+      "label": "QA-Tenant-1",
+      "description": "Primary QA tenant"
+    }
+  ],
+
+  "dev": [
+    {
+      "id": "FILL_IN_DEV_TENANT_ID",
+      "label": "Dev-Tenant-1"
+    }
+  ],
+
+  "stage": [
+    {
+      "id": "FILL_IN_STAGE_TENANT_ID",
+      "label": "Stage-Tenant-1"
+    }
+  ],
+
+  "prod": [
+    {
+      "id": "FILL_IN_PROD_TENANT_ID",
+      "label": "Prod-Tenant-1"
+    }
+  ]
+}

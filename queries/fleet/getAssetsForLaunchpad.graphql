@@ -1,0 +1,39 @@
+query GetAssetsForLaunchpad(
+  $tenantId: String
+  $assetTypeIds: [Int]
+  $deviceTypeIds: [Int]
+  $activationStatusIds: [Int]
+  $serviceLevelIds: [Int]
+  $page: Int
+  $size: Int
+  $sortDirection: String
+  $sortBy: String
+) {
+  getAssetsForLaunchpad(
+    filter: {
+      tenantId: $tenantId
+      assetTypeIds: $assetTypeIds
+      deviceTypeIds: $deviceTypeIds
+      activationStatusIds: $activationStatusIds
+      serviceLevelIds: $serviceLevelIds
+    }
+    pagination: {
+      page: $page
+      size: $size
+      sortDirection: $sortDirection
+      sortBy: $sortBy
+    }
+  ) {
+    page
+    size
+    totalElements
+    totalPages
+    last
+    totalTenants
+    activatedAssets
+    assets {
+      id
+      name
+    }
+  }
+}
